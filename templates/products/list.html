@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Products</h1>
+
+<div class="product-grid">
+{% if products %}
+{% for product in products %}
+
+<div class="product-box">
+
+<img src="{{ product.image.url }}" class="product-img">
+
+<h2>{{ product.name }}</h2>
+
+<p class="price">₹{{ product.price }}</p>
+
+<a href="/product/{{ product.slug }}/">View Product</a>
+
+<a href="/cart/add/{{ product.id }}/">Add to Cart</a>
+
+</div>
+
+{% endfor %}
+{% else %}
+<p class="no-product-message">
+        Product not in the products list
+    </p>
+{% endif %}
+</div>
+
+{% endblock %}

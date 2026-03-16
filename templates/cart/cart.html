@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+
+{% block content %}
+
+<h1 class="cart-title">Your Cart</h1>
+
+<div class="cart-container">
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+<div class="cart-img-box">
+<img src="{{ item.product.image.url }}" class="cart-img">
+</div>
+<div class="cart-info">
+
+<h2>{{ item.product.name }}</h2>
+
+<p>Price : ₹{{ item.product.price }}</p>
+
+<p>
+Quantity :
+
+<a href="/cart/decrease/{{ item.product.id }}/">➖</a>
+
+{{ item.quantity }}
+
+<a href="/cart/add/{{ item.product.id }}/">➕</a>
+</p>
+
+<p class="subtotal">Subtotal : ₹{{ item.subtotal }}</p>
+
+<a href="/cart/remove/{{ item.product.id }}/" class="remove-btn">Remove</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="cart-total">
+
+<h2>Total Price : ₹{{ total }}</h2>
+
+<a href="{% url 'product_list' %}" class="back-btn">⬅ Back to Products</a>
+
+</div>
+
+{% endblock %}
